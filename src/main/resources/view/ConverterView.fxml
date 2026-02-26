@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="15" alignment="CENTER"
+      xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="controller.ConverterController">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="Технический конвертер единиц"
+           style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+    <TextField fx:id="inputField"
+               promptText="Введите значение"
+               style="-fx-font-size: 16px;"/>
+
+    <HBox spacing="10" alignment="CENTER">
+        <VBox spacing="5">
+            <Label text="Из:"/>
+            <ComboBox fx:id="fromUnit" style="-fx-font-size: 14px;"/>
+        </VBox>
+
+        <VBox spacing="5">
+            <Label text="В:"/>
+            <ComboBox fx:id="toUnit" style="-fx-font-size: 14px;"/>
+        </VBox>
+    </HBox>
+
+    <Button text="⇄ Поменять местами"
+            onAction="#handleSwap"
+            style="-fx-font-size: 14px; -fx-padding: 5px 15px;"/>
+
+    <Button text="Конвертировать"
+            onAction="#handleConvert"
+            style="-fx-font-size: 16px; -fx-padding: 8px 20px;"/>
+
+    <Label fx:id="resultLabel"
+           text="Результат появится здесь"
+           style="-fx-font-size: 16px; -fx-text-fill: #333;"/>
+
+</VBox>
